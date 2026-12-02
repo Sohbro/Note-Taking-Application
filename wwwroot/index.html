@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>NoteMaker</title>
+  <style>
+    body {font-size: 2rem}
+    button { font-size: 1.8rem; padding: 20px 0; border: none; border-radius: 8px;
+             background: #24724d; color: #fff; cursor: pointer; }
+    button:hover { background: #a93737; }
+
+    .grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+  </style>
+</head>
+<body>
+  <div class="whoCalled">
+    <div id="display">0</div>
+    <div class="grid">
+      <button onclick="press('Student')">Student</button>
+      <button onclick="press('Student with one time auth third party')">One-Time Auth</button>
+      <button onclick="press('ROI')">ROI</button>
+      <button onclick="press('EI')">School</button>
+      <button onclick="press('Unauthorized third party')">Unauthorized</button>
+      <button onclick="press('CS rep with trasnfered student')">Agent</button>
+      <hr> 
+      <hr>
+      <button onclick="press2('disb breakdown')">Disb breakdown</button>
+      <button onclick="press2('disb being sent out')">Disb sent</button>
+      <button onclick="press2('cor worksheet recieved and processing')">COR Recv'd</button>
+      <button onclick="press2('cor worksheet recieved and mcw sent')">MCW</button>
+      <button onclick="press2('income verfication issue and guided stu through process')">IVP</button>
+      <button onclick="press2('repayment inquiry')">Repayment</button>
+      <button onclick="press2('website tehcnical issue')">Tech issue</button>
+      <button onclick="press2('general inquiry')">General Inq</button>
+      <hr>
+      <hr>
+      <button onclick="press3('tf')">Timeframe</button>
+      <button onclick="press3('web')">Website</button>
+      <button onclick="press3('hd/option 2')">School</button>
+      <button onclick="press3('r&d/option 3')">R&D</button>
+      <button onclick="press3('and transfered to department')">Xtransf</button>
+    </div>
+  </div>
+
+
+  <script>
+    let current = "", prev = null, op = null, fresh = true;
+    const display = document.getElementById("display");
+
+
+    async function press(k) {
+    current = current + k +" called, ";
+    display.textContent = current;
+    }
+
+    async function press2(k) {
+    current = current + "adv about " + k + ", ";
+    display.textContent = current;
+    }
+
+        async function press3(k) {
+    current = current + "adv " + k + " ";
+    display.textContent = current;
+    }
+
+
+  </script>
+</body>
+</html>
